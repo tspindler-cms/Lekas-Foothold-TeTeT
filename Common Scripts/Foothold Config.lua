@@ -1,3 +1,7 @@
+-- Foothold release: v6.7.7
+-- Foothold mission version: v6.7.7
+-- Foothold map: Germany Cold War
+-- Linebacker III Vietnam
 
 
 local savePath = (lfs and lfs.writedir and (lfs.writedir() .. "Missions\\Saves")) or nil
@@ -198,7 +202,7 @@ end
 
 -- "Modern", "Coldwar", "Gulfwar" (Iraq Coldwar name), or "Vietnam".
 -- In the editor, Don't copy to all ships, make sure all planes in every warehouse are set to LIMITED!!!
-Era = "Modern"
+Era = "Vietnam"
 
 -- Supported maps: Caucasus, Syria and Persian Gulf. Available in Modern, Coldwar and Vietnam.
 -- @gui label="PvP"
@@ -499,25 +503,25 @@ RedTemplateEnabled = {
     ["SA-2"] = true, -- eras=Modern|Coldwar|Vietnam; SA-2 [All]
     ["SA-3"] = true, -- eras=Modern|Coldwar|Vietnam; SA-3 [All]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["SA-5"] = true, -- eras=Modern|Coldwar; SA-5 [Modern/CW]
-    ["SA-6"] = true, -- eras=Modern|Coldwar; SA-6 [Modern/CW]
-    ["SA-8"] = true, -- eras=Modern|Coldwar; SA-8 [Modern/CW]
-    ["SA-9"] = true, -- eras=Modern|Coldwar; SA-9 [Modern/CW]
-    ["SA-13"] = true, -- eras=Modern|Coldwar; SA-13 [Modern/CW]
+    ["SA-5"] = false, -- eras=Modern|Coldwar; SA-5 [Modern/CW]
+    ["SA-6"] = false, -- eras=Modern|Coldwar; SA-6 [Modern/CW]
+    ["SA-8"] = false, -- eras=Modern|Coldwar; SA-8 [Modern/CW]
+    ["SA-9"] = false, -- eras=Modern|Coldwar; SA-9 [Modern/CW]
+    ["SA-13"] = false, -- eras=Modern|Coldwar; SA-13 [Modern/CW]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["SA-15"] = true, -- eras=Modern|Coldwar; SA-15 [Modern/CW]
+    ["SA-15"] = false, -- eras=Modern|Coldwar; SA-15 [Modern/CW]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["SA-19"] = true, -- eras=Modern|Coldwar; SA-19 [Modern/CW]
+    ["SA-19"] = false, -- eras=Modern|Coldwar; SA-19 [Modern/CW]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["SA-10"] = true, -- eras=Modern|Coldwar; SA-10 [Modern/CW]
+    ["SA-10"] = false, -- eras=Modern|Coldwar; SA-10 [Modern/CW]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["SA-11"] = true, -- eras=Modern|Coldwar; SA-11 [Modern/CW]
+    ["SA-11"] = false, -- eras=Modern|Coldwar; SA-11 [Modern/CW]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["Tor M2"] = true, -- eras=Modern; Tor M2 [Modern]
+    ["Tor M2"] = false, -- eras=Modern; Tor M2 [Modern]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["Pantsir S1"] = true, -- eras=Modern; Pantsir S1 [Modern]
-    ["HQ-7"] = true, -- eras=Modern; HQ-7B [Modern]
-	["MANPAD"] = true, -- eras=Modern|Coldwar; MANPAD [Modern/CW]
+    ["Pantsir S1"] = false, -- eras=Modern; Pantsir S1 [Modern]
+    ["HQ-7"] = false, -- eras=Modern; HQ-7B [Modern]
+	["MANPAD"] = false, -- eras=Modern|Coldwar; MANPAD [Modern/CW]
 }
 
 -- Choose which BLUE SAM templates are allowed when the mission replaces or randomizes SAM groups.
@@ -525,14 +529,14 @@ RedTemplateEnabled = {
 -- @gui label="BLUE SAM templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select BLUE SAM templates based on Era?" installPolicy="replaceTable"
 BlueTemplateEnabled = {
     ["HAWK"] = true, -- eras=Modern|Coldwar|Vietnam; HAWK [All]
-    ["NASAMS"] = true, -- eras=Modern; NASAMS [Modern]
+    ["NASAMS"] = false, -- eras=Modern; NASAMS [Modern]
     -- @gui disabledWhen="PvP:true" disabledValue="false"
-    ["IRIS-T SLM"] = true, -- eras=Modern; IRIS-T SLM [Modern]
+    ["IRIS-T SLM"] = false, -- eras=Modern; IRIS-T SLM [Modern]
     ["Avenger"] = true, -- eras=Modern|Coldwar|Vietnam; Avenger [All]
     ["Roland"] = true, -- eras=Modern|Coldwar|Vietnam; Roland [All]
     ["Gepard"] = true, -- eras=Modern|Coldwar|Vietnam; Gepard [All]
     ["Vulcan"] = true, -- eras=Modern|Coldwar|Vietnam; Vulcan [All]
-    ["C-RAM"] = true, -- eras=Modern; C-RAM [Modern]
+    ["C-RAM"] = false, -- eras=Modern; C-RAM [Modern]
 }
 
 -- Turn this on to disable the system that coordinates when air-defense radars switch on.
@@ -581,69 +585,71 @@ BlueAiGroundSkill       = "Excellent" -- AI skill used for spawned BLUE zone gro
 -- @gui label="RED CAP Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 RedCapPlaneEnabled = {
     -- @gui requiredValues="JF-17"
-    ["RED_JF17_CAP_SD10x4_PL5Ex2"] = true, -- eras=Modern; JF-17 Fox 3 CAP [Modern]
+    ["RED_JF17_CAP_SD10x4_PL5Ex2"] = false, -- eras=Modern; JF-17 Fox 3 CAP [Modern]
     -- @gui requiredValues="MiG-29S"
     -- @gui choiceDefaultWhen="Era:Modern"
-    ["RED_MIG29S_CAP_R77x3_R27ET_R73x2"] = true, -- eras=Modern; MiG-29S Fox 3 CAP [Modern]
+    ["RED_MIG29S_CAP_R77x3_R27ET_R73x2"] = false, -- eras=Modern; MiG-29S Fox 3 CAP [Modern]
     -- @gui requiredValues="MiG-29S"
-    ["RED_MIG29S_CAP_R77x2_R73x2_TANKSx3"] = true, -- eras=Modern; MiG-29S Fox 3 CAP [Modern]
-    ["RED_J-11A_CAP_PL12x6_R27ETx2_ECM"] = true, -- eras=Modern; J-11A PL-12 Fox 3 CAP [Modern]
-    ["RED_J-11A_CAP_R77x4_R27ETx2_R-73x2_ECM"] = true, -- eras=Modern; J-11A R-77 Fox 3 CAP [Modern]
-    ["RED_SU30_CAP_R77x6_R27ETx2_ECM"] = true, -- eras=Modern; Su-30 R-77 Fox 3 CAP [Modern]
+    ["RED_MIG29S_CAP_R77x2_R73x2_TANKSx3"] = false, -- eras=Modern; MiG-29S Fox 3 CAP [Modern]
+    ["RED_J-11A_CAP_PL12x6_R27ETx2_ECM"] = false, -- eras=Modern; J-11A PL-12 Fox 3 CAP [Modern]
+    ["RED_J-11A_CAP_R77x4_R27ETx2_R-73x2_ECM"] = false, -- eras=Modern; J-11A R-77 Fox 3 CAP [Modern]
+    ["RED_SU30_CAP_R77x6_R27ETx2_ECM"] = false, -- eras=Modern; Su-30 R-77 Fox 3 CAP [Modern]
     -- @gui requiredValues="Su-27"
-    ["RED_SU27_CAP_R27Rx4_R27ER_R73x3_ECM"] = true, -- eras=Modern; Su-27 Fox 1 CAP [Modern]
+    ["RED_SU27_CAP_R27Rx4_R27ER_R73x3_ECM"] = false, -- eras=Modern; Su-27 Fox 1 CAP [Modern]
     -- @gui requiredValues="Su-27"
-    ["RED_SU27_CAP_R27ERx6_R73x2_ECM"] = true, -- eras=Modern; Su-27 Fox 1 CAP [Modern]
-    ["RED_MIG31_CAP_R33x4_R40Tx2"] = true, -- eras=Modern; MiG-31 Fox 1 CAP [Modern]
+    ["RED_SU27_CAP_R27ERx6_R73x2_ECM"] = false, -- eras=Modern; Su-27 Fox 1 CAP [Modern]
+    ["RED_MIG31_CAP_R33x4_R40Tx2"] = false, -- eras=Modern; MiG-31 Fox 1 CAP [Modern]
     -- @gui requiredValues="Mirage-F1CE"
-    ["RED_MIRAGE_F1CE_CAP_S530Fx2_MAGIC2x2"] = true, -- eras=Modern|Coldwar; Mirage F1CE Fox 1 CAP [Modern/CW]
+    ["RED_MIRAGE_F1CE_CAP_S530Fx2_MAGIC2x2"] = false, -- eras=Modern|Coldwar; Mirage F1CE Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="Mirage-F1CE"
-    ["RED_MIRAGE_F1CE_CAP_R530F_EMx2_MAGIC2x2"] = true, -- eras=Modern|Coldwar; Mirage F1CE Fox 1 CAP [Modern/CW]
+    ["RED_MIRAGE_F1CE_CAP_R530F_EMx2_MAGIC2x2"] = false, -- eras=Modern|Coldwar; Mirage F1CE Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="Mirage-F1EE"
-    ["RED_MIRAGE_F1EE_CAP_S530Fx2_MAGIC2x2_ECM"] = true, -- eras=Modern|Coldwar; Mirage F1EE Fox 1 CAP [Modern/CW]
+    ["RED_MIRAGE_F1EE_CAP_S530Fx2_MAGIC2x2_ECM"] = false, -- eras=Modern|Coldwar; Mirage F1EE Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="MiG-29 Fulcrum"
     -- @gui choiceDefaultWhen="Era:Coldwar|Gulfwar"
-    ["RED_MIG29A_CAP_R73x4_R27R2x"] = true, -- eras=Modern|Coldwar; MiG-29A R-27R Fox 1 CAP [Modern/CW]
+    ["RED_MIG29A_CAP_R73x4_R27R2x"] = false, -- eras=Modern|Coldwar; MiG-29A R-27R Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="MiG-29 Fulcrum"
-    ["RED_MIG29A_CAP_R73x4_R27ER2X"] = true, -- eras=Modern|Coldwar; MiG-29A R-27ER Fox 1 CAP [Modern/CW]
-    ["RED_MIG25PD_CAP_R40Rx2_R60Mx2"] = true, --eras=Modern|Coldwar; MiG-25PD Fox 1 CAP [Modern/CW]
+    ["RED_MIG29A_CAP_R73x4_R27ER2X"] = false, -- eras=Modern|Coldwar; MiG-29A R-27ER Fox 1 CAP [Modern/CW]
+    ["RED_MIG25PD_CAP_R40Rx2_R60Mx2"] = false, --eras=Modern|Coldwar; MiG-25PD Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="Su-27"
-    ["RED_SU27_CAP_R27ERx5_R73x3_ECM"] = true, -- eras=Modern|Coldwar; Su-27 Fox 1 CAP [Modern/CW]
-    ["RED_MIG23MLD_CAP_R24Rx2_R60Mx2"] = true, -- eras=Modern|Coldwar; MiG-23MLD Fox 1 CAP [Modern/CW]
+    ["RED_SU27_CAP_R27ERx5_R73x3_ECM"] = false, -- eras=Modern|Coldwar; Su-27 Fox 1 CAP [Modern/CW]
+    ["RED_MIG23MLD_CAP_R24Rx2_R60Mx2"] = false, -- eras=Modern|Coldwar; MiG-23MLD Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_CAP_R3Rx4"] = false, -- eras=Coldwar|Vietnam; MiG-21bis Fox 1 CAP [CW/VN]
+    ["RED_MIG21BIS_CAP_R3Rx4"] = true, -- eras=Coldwar|Vietnam; MiG-21bis Fox 1 CAP [CW/VN]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_CAP_R3Rx2_R35x2"] = false, -- eras=Coldwar|Vietnam; MiG-21bis Fox 1 CAP [CW/VN]
+    ["RED_MIG21BIS_CAP_R3Rx2_R35x2"] = true, -- eras=Coldwar|Vietnam; MiG-21bis Fox 1 CAP [CW/VN]
     -- @gui requiredValues="MiG-15bis"
-    ["RED_MIG15BIS_CAP_GUNS_TANKS"] = false, -- eras=Vietnam; MiG-15bis Guns CAP [VN]
+    ["RED_MIG15BIS_CAP_GUNS_TANKS"] = true, -- eras=Vietnam; MiG-15bis Guns CAP [VN]
     -- @gui requiredValues="MiG-19P"
-    ["RED_MIG19P_CAP_K13A"] = false, -- eras=Vietnam; MiG-19P IR CAP [VN]
+    ["RED_MIG19P_CAP_K13A"] = true, -- eras=Vietnam; MiG-19P IR CAP [VN]
+    -- @gui requiredValues="vwv_mig17f"
+    ["RED_MIG17F_CAP_GUNS_TANKS"] = true, -- eras=Vietnam; MiG-17F Guns CAP [VN]
     -- @gui requiredValues="MiG-21Bis"
     -- @gui choiceDefaultWhen="Era:Vietnam"
-    ["RED_MIG21BIS_CAP_R3Rx2_R3Sx2"] = false, -- eras=Vietnam; MiG-21bis Fox 1 CAP [VN]
+    ["RED_MIG21BIS_CAP_R3Rx2_R3Sx2"] = true, -- eras=Vietnam; MiG-21bis Fox 1 CAP [VN]
     -- @gui requiredValues="L-39C"
-    ["RED_L39C_CAP_R3S2X"] = false, -- eras=Vietnam; L-39C Fox 2 CAP [VN]
+    ["RED_L39C_CAP_R3S2X"] = true, -- eras=Vietnam; L-39C Fox 2 CAP [VN]
 }
 
 -- @gui label="BLUE CAP Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 BlueCapPlaneEnabled = {
     -- @gui requiredValues="FA-18C_hornet"
     -- @gui choiceDefaultWhen="Era:Modern"
-    ["BLUE_FA18C_CAP_AIM120Cx6_AIM9Xx2"] = true, -- eras=Modern; F/A-18C Fox 3 CAP [Modern]
+    ["BLUE_FA18C_CAP_AIM120Cx6_AIM9Xx2"] = false, -- eras=Modern; F/A-18C Fox 3 CAP [Modern]
     -- @gui requiredValues="F-15C"
-    ["BLUE_F15C_CAP_AIM120Bx3_AIM120Cx5"] = true, -- eras=Modern; F-15C Fox 3 CAP [Modern]
+    ["BLUE_F15C_CAP_AIM120Bx3_AIM120Cx5"] = false, -- eras=Modern; F-15C Fox 3 CAP [Modern]
     -- @gui requiredValues="F-16C_50"
-    ["BLUE_F16C_CAP_AIM120Bx4_AIM120C_AIM9M"] = true, -- eras=Modern; F-16C Fox 3 CAP (AIM-120B/C) [Modern]
+    ["BLUE_F16C_CAP_AIM120Bx4_AIM120C_AIM9M"] = false, -- eras=Modern; F-16C Fox 3 CAP (AIM-120B/C) [Modern]
     -- @gui requiredValues="F-16C_50"
-    ["BLUE_F16_CAP_AIM120Cx5_AIM9Xx1"] = true, -- eras=Modern; F-16C Fox 3 CAP (AIM-120C) [Modern]
+    ["BLUE_F16_CAP_AIM120Cx5_AIM9Xx1"] = false, -- eras=Modern; F-16C Fox 3 CAP (AIM-120C) [Modern]
     -- @gui requiredValues="F-14B"
-    ["BLUE_F14B_CAP_AIM54A_MK47x4_AIM7Mx2_AIM9Mx2_TANKSx2"] = true, -- eras=Modern|Coldwar; F-14B AIM54A-MK47 [Modern/CW]
+    ["BLUE_F14B_CAP_AIM54A_MK47x4_AIM7Mx2_AIM9Mx2_TANKSx2"] = false, -- eras=Modern|Coldwar; F-14B AIM54A-MK47 [Modern/CW]
     -- @gui requiredValues="F-14B"
-    ["BLUE_F14B_CAP_AIM54C_MK47x4_AIM7Mx2_AIM9Mx2_TANKSx2"] = true, -- eras=Modern|Coldwar; F-14B AIM54C-MK47 [Modern/CW]
+    ["BLUE_F14B_CAP_AIM54C_MK47x4_AIM7Mx2_AIM9Mx2_TANKSx2"] = false, -- eras=Modern|Coldwar; F-14B AIM54C-MK47 [Modern/CW]
     -- @gui requiredValues="F-14B"
-    ["BLUE_F14B_CAP_AIM54C_MK60x4_AIM7Mx2_AIM9Mx2_TANKSx2"] = true, -- eras=Modern|Coldwar; F-14B AIM54C-MK60 [Modern/CW]
+    ["BLUE_F14B_CAP_AIM54C_MK60x4_AIM7Mx2_AIM9Mx2_TANKSx2"] = false, -- eras=Modern|Coldwar; F-14B AIM54C-MK60 [Modern/CW]
     -- @gui requiredValues="M-2000C"
-    ["BLUE_M2000C_CAP_S530Dx2_MAGIC2x2"] = true, -- eras=Modern|Coldwar; M-2000C Fox 1 CAP [Modern/CW]
+    ["BLUE_M2000C_CAP_S530Dx2_MAGIC2x2"] = false, -- eras=Modern|Coldwar; M-2000C Fox 1 CAP [Modern/CW]
     -- @gui requiredValues="FA-18C_hornet"
     ["BLUE_FA18C_CAP_AIM7Mx6_AIM9Mx2"] = false, -- eras=Coldwar; F/A-18C Fox 1 CAP [CW]
     -- @gui requiredValues="F-15C"
@@ -655,33 +661,35 @@ BlueCapPlaneEnabled = {
     ["BLUE_F14A_CAP_AIM54A_MK47x2_AIM7Fx3_AIM9Lx2_TANKSx2"] = false, -- eras=Coldwar; F-14A AIM54A-MK47/AIM7F [CW]
     -- @gui requiredValues="F-4E-45MC"
     -- @gui choiceDefaultWhen="Era:Vietnam"
-    ["BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40"] = false, -- eras=Vietnam|Coldwar; F-4E Fox 1 CAP [VN/CW]
+    ["BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40"] = true, -- eras=Vietnam|Coldwar; F-4E Fox 1 CAP [VN/CW]
     -- @gui requiredValues="F-100D"
-    ["BLUE_F100D_CAP_AIM9Ex2"] = false, -- eras=Vietnam; F-100D IR CAP [VN]
+    ["BLUE_F100D_CAP_AIM9Ex2"] = true, -- eras=Vietnam; F-100D IR CAP [VN]
+    -- @gui requiredValues="F-8E-Crusader"
+    ["BLUE_F8E_CAP_AIM9Bx4"] = true, -- eras=Vietnam; F-8E AIM-9B CAP [VN]
     -- @gui requiredValues="F-5E-3"
-    ["BLUE_F5E3_CAP_AIM9Bx2"] = false, -- eras=Vietnam; F-5E-3 IR CAP [VN]
+    ["BLUE_F5E3_CAP_AIM9Bx2"] = true, -- eras=Vietnam; F-5E-3 IR CAP [VN]
     -- @gui requiredValues="F-86F_FC"
-    ["BLUE_F86F_CAP_GAR8x2"] = false, -- eras=Vietnam; F-86F IR CAP [VN]
+    ["BLUE_F86F_CAP_GAR8x2"] = true, -- eras=Vietnam; F-86F IR CAP [VN]
 }
 
 -- @gui label="RED CAS Plane Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 RedCasPlaneEnabled = {
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_CAS_KH25MPx2_VIKHRx2_KH29Tx2_1SHIP"] = true, -- eras=Modern; Su-25T CAS [Modern]
+    ["RED_SU25T_CAS_KH25MPx2_VIKHRx2_KH29Tx2_1SHIP"] = false, -- eras=Modern; Su-25T CAS [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_CAS_KH25MLx4_KH29Tx2_1SHIP"] = true, -- eras=Modern; Su-25T CAS [Modern]
+    ["RED_SU25T_CAS_KH25MLx4_KH29Tx2_1SHIP"] = false, -- eras=Modern; Su-25T CAS [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_CAS_VIKHRx2_FAB500M62x2_KH29Tx2_1SHIP"] = true, -- eras=Modern; Su-25T CAS [Modern]
+    ["RED_SU25T_CAS_VIKHRx2_FAB500M62x2_KH29Tx2_1SHIP"] = false, -- eras=Modern; Su-25T CAS [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_CAS_KH25MPx2_VIKHRx2_KH29Tx2_2SHIP"] = true, -- eras=Modern; 2x Su-25T CAS [Modern]
+    ["RED_SU25T_CAS_KH25MPx2_VIKHRx2_KH29Tx2_2SHIP"] = false, -- eras=Modern; 2x Su-25T CAS [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_CAS_KH25MLx4_KH29Tx2_2SHIP"] = true, -- eras=Modern; 2x Su-25T CAS [Modern]
+    ["RED_SU25T_CAS_KH25MLx4_KH29Tx2_2SHIP"] = false, -- eras=Modern; 2x Su-25T CAS [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_CAS_VIKHRx2_FAB500M62x2_KH29Tx2_2SHIP"] = true, -- eras=Modern; 2x Su-25T CAS [Modern]
+    ["RED_SU25T_CAS_VIKHRx2_FAB500M62x2_KH29Tx2_2SHIP"] = false, -- eras=Modern; 2x Su-25T CAS [Modern]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_CAS_RBK250x2_UB32x2_1SHIP"] = true, -- eras=Modern|Coldwar; MiG-21bis CAS [Modern/CW]
+    ["RED_MIG21BIS_CAS_RBK250x2_UB32x2_1SHIP"] = false, -- eras=Modern|Coldwar; MiG-21bis CAS [Modern/CW]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_CAS_RBK250x2_UB32x2_2SHIP"] = true, -- eras=Modern|Coldwar; 2x MiG-21bis CAS [Modern/CW]
+    ["RED_MIG21BIS_CAS_RBK250x2_UB32x2_2SHIP"] = false, -- eras=Modern|Coldwar; 2x MiG-21bis CAS [Modern/CW]
     -- @gui requiredValues="Su-25"
     ["RED_SU25_CAS_KH25ML_S25Lx2_FAB500M62x2_B8x2_SPPU_1SHIP"] = false, -- eras=Coldwar; Su-25 CAS [CW]
     -- @gui requiredValues="Su-25"
@@ -694,85 +702,97 @@ RedCasPlaneEnabled = {
     ["RED_SU25_CAS_FAB250x2_FAB500M62x2_B8x2_S24Bx2_2SHIP"] = false, -- eras=Coldwar; 2x Su-25 CAS [CW]
     -- @gui requiredValues="Su-25"
     ["RED_SU25_CAS_KH25MLx2_S25Lx2_FAB500M62x2_B13x2_2SHIP"] = false, -- eras=Coldwar; 2x Su-25 CAS [CW]
-    ["RED_MIRAGE_F1BQ_CAS_SAMP400x2_SAMP250x2_2SHIP"] = true, -- eras=Modern|Coldwar; 2x Mirage F1BQ CAS [Modern/CW]
-    ["RED_MIRAGE_F1BQ_CAS_MIXED_SNEB_SAMP_2SHIP"] = true, -- eras=Modern|Coldwar; 2x Mirage F1BQ CAS [Modern/CW]
+    ["RED_MIRAGE_F1BQ_CAS_SAMP400x2_SAMP250x2_2SHIP"] = false, -- eras=Modern|Coldwar; 2x Mirage F1BQ CAS [Modern/CW]
+    ["RED_MIRAGE_F1BQ_CAS_MIXED_SNEB_SAMP_2SHIP"] = false, -- eras=Modern|Coldwar; 2x Mirage F1BQ CAS [Modern/CW]
     -- @gui requiredValues="MiG-21Bis"
     ["RED_MIG21BIS_CAS_S24Bx4_1SHIP"] = false, -- eras=Coldwar; MiG-21bis S-24B CAS [CW]
     -- @gui requiredValues="MiG-21Bis"
     ["RED_MIG21BIS_CAS_S24Bx4_2SHIP"] = false, -- eras=Coldwar; 2x MiG-21bis S-24B CAS [CW]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_CAS_KH66x2_FAB250x2_1SHIP"] = false, -- eras=Vietnam; MiG-21bis Kh-66 CAS [VN]
+    ["RED_MIG21BIS_CAS_KH66x2_FAB250x2_1SHIP"] = true, -- eras=Vietnam; MiG-21bis Kh-66 CAS [VN]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_CAS_KH66x2_FAB250x2_2SHIP"] = false, -- eras=Vietnam; 2x MiG-21bis Kh-66 CAS [VN]
+    ["RED_MIG21BIS_CAS_KH66x2_FAB250x2_2SHIP"] = true, -- eras=Vietnam; 2x MiG-21bis Kh-66 CAS [VN]
     -- @gui requiredValues="MiG-15bis"
-    ["RED_MIG15BIS_CAS_FAB100Mx2_1SHIP"] = false, -- eras=Vietnam; MiG-15bis Bomb CAS [VN]
+    ["RED_MIG15BIS_CAS_FAB100Mx2_1SHIP"] = true, -- eras=Vietnam; MiG-15bis Bomb CAS [VN]
     -- @gui requiredValues="MiG-15bis"
-    ["RED_MIG15BIS_CAS_FAB100Mx2_2SHIP"] = false, -- eras=Vietnam; 2x MiG-15bis Bomb CAS [VN]
+    ["RED_MIG15BIS_CAS_FAB100Mx2_2SHIP"] = true, -- eras=Vietnam; 2x MiG-15bis Bomb CAS [VN]
     -- @gui requiredValues="MiG-19P"
-    ["RED_MIG19P_CAS_K13Ax2_ORO57Kx2_PTB760x2_1SHIP"] = false, -- eras=Vietnam; MiG-19P Rocket CAS [VN]
+    ["RED_MIG19P_CAS_K13Ax2_ORO57Kx2_PTB760x2_1SHIP"] = true, -- eras=Vietnam; MiG-19P Rocket CAS [VN]
     -- @gui requiredValues="MiG-19P"
-    ["RED_MIG19P_CAS_K13Ax2_ORO57Kx2_PTB760x2_2SHIP"] = false, -- eras=Vietnam; 2x MiG-19P Rocket CAS [VN]
+    ["RED_MIG19P_CAS_K13Ax2_ORO57Kx2_PTB760x2_2SHIP"] = true, -- eras=Vietnam; 2x MiG-19P Rocket CAS [VN]
     -- @gui requiredValues="MiG-19P"
-    ["RED_MIG19P_CAS_K13Ax2_FAB250x2_ORO57Kx2_1SHIP"] = false, -- eras=Vietnam; MiG-19P Bomb CAS [VN]
+    ["RED_MIG19P_CAS_K13Ax2_FAB250x2_ORO57Kx2_1SHIP"] = true, -- eras=Vietnam; MiG-19P Bomb CAS [VN]
     -- @gui requiredValues="MiG-19P"
-    ["RED_MIG19P_CAS_K13Ax2_FAB250x2_ORO57Kx2_2SHIP"] = false, -- eras=Vietnam; 2x MiG-19P Bomb CAS [VN]
+    ["RED_MIG19P_CAS_K13Ax2_FAB250x2_ORO57Kx2_2SHIP"] = true, -- eras=Vietnam; 2x MiG-19P Bomb CAS [VN]
+    -- @gui requiredValues="vwv_mig17f"
+    ["RED_MIG17F_CAS_UB16_1SHIP"] = true, -- eras=Vietnam; MiG-17F Rocket CAS [VN]
+    -- @gui requiredValues="vwv_mig17f"
+    ["RED_MIG17F_CAS_UB16_2SHIP"] = true, -- eras=Vietnam; 2x MiG-17F Rocket CAS [VN]
+    -- @gui requiredValues="vwv_mig17f"
+    ["RED_MIG17F_CAS_FAB250_1SHIP"] = true, -- eras=Vietnam; MiG-17F Bomb CAS [VN]
+    -- @gui requiredValues="vwv_mig17f"
+    ["RED_MIG17F_CAS_FAB250_2SHIP"] = true, -- eras=Vietnam; 2x MiG-17F Bomb CAS [VN]
     -- @gui requiredValues="L-39C"
-    ["RED_L39C_CAS_S5M2XHE_1SHIP"] = false, -- eras=Vietnam; L-39C Rockets CAS [VN]
+    ["RED_L39C_CAS_S5M2XHE_1SHIP"] = true, -- eras=Vietnam; L-39C Rockets CAS [VN]
     -- @gui requiredValues="L-39C"
-    ["RED_L39C_CAS_S5M2XHE_2SHIP"] = false, -- eras=Vietnam; 2x L-39C Rockets CAS [VN]
+    ["RED_L39C_CAS_S5M2XHE_2SHIP"] = true, -- eras=Vietnam; 2x L-39C Rockets CAS [VN]
     -- @gui requiredValues="L-39C"
-    ["RED_L39C_CAS_FAB100Mx2_1SHIP"] = false, -- eras=Vietnam; L-39C Bomb CAS [VN]
+    ["RED_L39C_CAS_FAB100Mx2_1SHIP"] = true, -- eras=Vietnam; L-39C Bomb CAS [VN]
     -- @gui requiredValues="L-39C"
-    ["RED_L39C_CAS_FAB100Mx2_2SHIP"] = false, -- eras=Vietnam; 2x L-39C Bomb CAS [VN]
+    ["RED_L39C_CAS_FAB100Mx2_2SHIP"] = true, -- eras=Vietnam; 2x L-39C Bomb CAS [VN]
 
 }
 
 -- @gui label="BLUE CAS Plane Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 BlueCasPlaneEnabled = {
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_CAS_WALLEYEIIx2_GBU12x2_PAVESPIKE_2SHIP"] = true, -- eras=Modern|Coldwar; 2x F-4E Guided CAS [Modern/CW]
+    ["BLUE_F4E_CAS_WALLEYEIIx2_GBU12x2_PAVESPIKE_2SHIP"] = false, -- eras=Modern|Coldwar; 2x F-4E Guided CAS [Modern/CW]
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_CAS_AGM65Dx6_GBU12x2_PAVESPIKE_2SHIP"] = true, -- eras=Modern|Coldwar; 2x F-4E Maverick CAS [Modern/CW]
+    ["BLUE_F4E_CAS_AGM65Dx6_GBU12x2_PAVESPIKE_2SHIP"] = false, -- eras=Modern|Coldwar; 2x F-4E Maverick CAS [Modern/CW]
     -- @gui requiredValues="F-16C_50"
-    ["BLUE_F16_CAS_AGM65Dx4_GBU12x2_PAVESPIKE_2SHIP"] = true, -- eras=Modern; 2x F-16C Maverick CAS [Modern]
+    ["BLUE_F16_CAS_AGM65Dx4_GBU12x2_PAVESPIKE_2SHIP"] = false, -- eras=Modern; 2x F-16C Maverick CAS [Modern]
     -- @gui requiredValues="F-86F Sabre"
     ["BLUE_F86F_CAS_AIM9Bx2_HVARx8_TANKSx2_2SHIP"] = false, -- eras=Vietnam; 2x F-86F Rocket CAS [VN]
     -- @gui requiredValues="F-86F Sabre"
     ["BLUE_F86F_CAS_AIM9Bx2_M117x2_2SHIP"] = false, -- eras=Vietnam; 2x F-86F M117 CAS [VN]
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_CAS_M117x12_AIM7E2x3_TANKSx2_ALQ131"] = false, -- eras=Vietnam|Coldwar; 2x F-4E M117 CAS [VN/CW]
+    ["BLUE_F4E_CAS_M117x12_AIM7E2x3_TANKSx2_ALQ131"] = true, -- eras=Vietnam|Coldwar; 2x F-4E M117 CAS [VN/CW]
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_CAS_AGM12Bx2_AIM7E2x3_TANK600_ALQ131"] = false, -- eras=Vietnam|Coldwar; 2x F-4E Bullpup CAS [VN/CW]
+    ["BLUE_F4E_CAS_AGM12Bx2_AIM7E2x3_TANK600_ALQ131"] = true, -- eras=Vietnam|Coldwar; 2x F-4E Bullpup CAS [VN/CW]
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_CAS_WALLEYEIx4_TANK600_ALQ131"] = false, -- eras=Vietnam|Coldwar; F-4E Walleye I CAS [VN/CW]
+    ["BLUE_F4E_CAS_WALLEYEIx4_TANK600_ALQ131"] = true, -- eras=Vietnam|Coldwar; F-4E Walleye I CAS [VN/CW]
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_CAS_WALLEYEIx2_AGM65Ax4_TANK600_ALQ131"] = false, -- eras=Vietnam|Coldwar; F-4E Guided CAS [Late VN/CW]
+    ["BLUE_F4E_CAS_WALLEYEIx2_AGM65Ax4_TANK600_ALQ131"] = true, -- eras=Vietnam|Coldwar; F-4E Guided CAS [Late VN/CW]
     -- @gui requiredValues="F-100D"
-    ["BLUE_F100D_CAS_MK82x8_TANKSx2_2SHIP"] = false, -- eras=Vietnam; 2x F-100D Mk-82 CAS [VN]
+    ["BLUE_F100D_CAS_MK82x8_TANKSx2_2SHIP"] = true, -- eras=Vietnam; 2x F-100D Mk-82 CAS [VN]
     -- @gui requiredValues="F-100D"
-    ["BLUE_F100D_CAS_M117x6_TANKSx2_2SHIP"] = false, -- eras=Vietnam; 2x F-100D M117 CAS [VN]
+    ["BLUE_F100D_CAS_M117x6_TANKSx2_2SHIP"] = true, -- eras=Vietnam; 2x F-100D M117 CAS [VN]
     -- @gui requiredValues="F-5E-3"
-    ["BLUE_F5E3_CAS_MK82LDx4_AIM9Bx2_TANK275_2SHIP"] = false, -- eras=Vietnam; 2x F-5E-3 Mk-82 CAS [VN]
+    ["BLUE_F5E3_CAS_MK82LDx4_AIM9Bx2_TANK275_2SHIP"] = true, -- eras=Vietnam; 2x F-5E-3 Mk-82 CAS [VN]
     -- @gui requiredValues="F-5E-3"
-    ["BLUE_F5E3_CAS_MK82SEx4_AIM9Bx2_TANK275_2SHIP"] = false, -- eras=Vietnam; 2x F-5E-3 Snakeye CAS [VN]
+    ["BLUE_F5E3_CAS_MK82SEx4_AIM9Bx2_TANK275_2SHIP"] = true, -- eras=Vietnam; 2x F-5E-3 Snakeye CAS [VN]
+    -- @gui requiredValues="A-7E-Corsair-II"
+    ["BLUE_A7E_CAS_MK82x6_AIM9D"] = true, -- eras=Vietnam; 2x A-7E Mk-82 CAS [VN]
+    -- @gui requiredValues="A-37B-Dragonfly"
+    ["BLUE_A37B_CAS_MK82x6"] = true, -- eras=Vietnam; 2x A-37B Mk-82 CAS [VN]
 }
 
 -- @gui label="RED SEAD Plane Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 RedSeadPlaneEnabled = {
     -- @gui requiredValues="JF-17"
-    ["RED_JF17_SEAD_LD10x2_PL5EIIx2_SPJ_TANKSx2_1SHIP"] = true, -- eras=Modern; JF-17 SEAD [Modern]
+    ["RED_JF17_SEAD_LD10x2_PL5EIIx2_SPJ_TANKSx2_1SHIP"] = false, -- eras=Modern; JF-17 SEAD [Modern]
     -- @gui requiredValues="JF-17"
-    ["RED_JF17_SEAD_LD10x2_PL5EIIx2_SPJ_TANKSx2_2SHIP"] = true, -- eras=Modern; 2x JF-17 SEAD [Modern]
+    ["RED_JF17_SEAD_LD10x2_PL5EIIx2_SPJ_TANKSx2_2SHIP"] = false, -- eras=Modern; 2x JF-17 SEAD [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_SEAD_KH58Ux2_KH25MPU_S24B_B13x2_R73x2_1SHIP"] = true, -- eras=Modern; Su-25T SEAD [Modern]
+    ["RED_SU25T_SEAD_KH58Ux2_KH25MPU_S24B_B13x2_R73x2_1SHIP"] = false, -- eras=Modern; Su-25T SEAD [Modern]
     -- @gui requiredValues="Su-25T"
-    ["RED_SU25T_SEAD_KH58Ux2_KH25MPU_S24B_B13x2_R73x2_2SHIP"] = true, -- eras=Modern; 2x Su-25T SEAD [Modern]
-    ["RED_SU34_SEAD_KH31Px4_R77x2_R27Rx2_R73x2_1SHIP"] = true, -- eras=Modern; Su-34 SEAD [Modern]
-    ["RED_SU34_SEAD_KH31Px2_KH58Ux2_BETAB500SHP_R27ERx2_R27R_R73x2_1SHIP"] = true, -- eras=Modern; Su-34 SEAD [Modern]
-    ["RED_SU34_SEAD_KH31Px4_R77x2_R27Rx2_R73x2_2SHIP"] = true, -- eras=Modern; 2x Su-34 SEAD [Modern]
-    ["RED_SU34_SEAD_KH31Px2_KH58Ux2_BETAB500SHP_R27ERx2_R27R_R73x2_2SHIP"] = true, -- eras=Modern; 2x Su-34 SEAD [Modern]
-    ["RED_SU24M_SEAD_KH58x2_FAB1500M54_L081_R60Mx4_2SHIP"] = true, -- eras=Modern|Coldwar; 2x Su-24M SEAD [Modern/CW]
-    ["RED_SU24M_SEAD_KH31Px2_KH25MLx2_FAB1500M54_L081_1SHIP"] = true, -- eras=Modern|Coldwar; Su-24M SEAD [Modern/CW]
+    ["RED_SU25T_SEAD_KH58Ux2_KH25MPU_S24B_B13x2_R73x2_2SHIP"] = false, -- eras=Modern; 2x Su-25T SEAD [Modern]
+    ["RED_SU34_SEAD_KH31Px4_R77x2_R27Rx2_R73x2_1SHIP"] = false, -- eras=Modern; Su-34 SEAD [Modern]
+    ["RED_SU34_SEAD_KH31Px2_KH58Ux2_BETAB500SHP_R27ERx2_R27R_R73x2_1SHIP"] = false, -- eras=Modern; Su-34 SEAD [Modern]
+    ["RED_SU34_SEAD_KH31Px4_R77x2_R27Rx2_R73x2_2SHIP"] = false, -- eras=Modern; 2x Su-34 SEAD [Modern]
+    ["RED_SU34_SEAD_KH31Px2_KH58Ux2_BETAB500SHP_R27ERx2_R27R_R73x2_2SHIP"] = false, -- eras=Modern; 2x Su-34 SEAD [Modern]
+    ["RED_SU24M_SEAD_KH58x2_FAB1500M54_L081_R60Mx4_2SHIP"] = false, -- eras=Modern|Coldwar; 2x Su-24M SEAD [Modern/CW]
+    ["RED_SU24M_SEAD_KH31Px2_KH25MLx2_FAB1500M54_L081_1SHIP"] = false, -- eras=Modern|Coldwar; Su-24M SEAD [Modern/CW]
     ["RED_SU17M4_SEAD_KH25MRx4_R60x2_TANKSx2_1SHIP"] = false, -- eras=Vietnam|Coldwar; Su-17M4 SEAD [CW/VN]
     ["RED_SU17M4_SEAD_KH25MRx4_R60x2_TANKSx2_2SHIP"] = false, -- eras=Vietnam|Coldwar; 2x Su-17M4 SEAD [CW/VN]
 }
@@ -780,84 +800,84 @@ RedSeadPlaneEnabled = {
 -- @gui label="BLUE SEAD Plane Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 BlueSeadPlaneEnabled = {
     -- @gui requiredValues="F-16C_50"
-    ["BLUE_F16_SEAD_AGM88Cx4_AIM120Cx2_AIM9Xx2"] = true, -- eras=Modern; 2x F-16C SEAD [Modern]
+    ["BLUE_F16_SEAD_AGM88Cx4_AIM120Cx2_AIM9Xx2"] = false, -- eras=Modern; 2x F-16C SEAD [Modern]
     -- @gui requiredValues="FA-18C_hornet"
-    ["BLUE_F18_SEAD_AGM88Cx2_ADM141Ax6_AIM120Cx1_AIM9Xx2"] = true, -- eras=Modern; 2x F/A-18C SEAD [Modern]
+    ["BLUE_F18_SEAD_AGM88Cx2_ADM141Ax6_AIM120Cx1_AIM9Xx2"] = false, -- eras=Modern; 2x F/A-18C SEAD [Modern]
     -- @gui requiredValues="FA-18C_hornet"
-    ["BLUE_F18_SEAD_AGM88Cx2_AGM154CAx4_AIM120Cx1_AIM9Xx2"] = true, -- eras=Modern; 2x F/A-18C SEAD [Modern]
+    ["BLUE_F18_SEAD_AGM88Cx2_AGM154CAx4_AIM120Cx1_AIM9Xx2"] = false, -- eras=Modern; 2x F/A-18C SEAD [Modern]
     -- @gui requiredValues="F-4E-45MC"
-    ["BLUE_F4E_SEAD_AGM45Ax4_AIM7E2x3_TANK600_ALQ131"] = false, -- eras=Vietnam|Coldwar; 2x F-4E Shrike SEAD [VN/CW]
+    ["BLUE_F4E_SEAD_AGM45Ax4_AIM7E2x3_TANK600_ALQ131"] = true, -- eras=Vietnam|Coldwar; 2x F-4E Shrike SEAD [VN/CW]
     -- @gui requiredValues="F-100D"
-    ["BLUE_F100D_SEAD_AGM45Ax2_CBU7x2_TANKSx2_2SHIP"] = false, -- eras=Vietnam; 2x F-100D SEAD [VN]
+    ["BLUE_F100D_SEAD_AGM45Ax2_CBU7x2_TANKSx2_2SHIP"] = true, -- eras=Vietnam; 2x F-100D SEAD [VN]
 }
 
 -- @gui label="RED Runway Strike Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 RedRunwayStrikePlaneEnabled = {
     -- @gui requiredValues="Su-33"
-    ["RED_SU33_RUNWAY_BETAB500x4_R27ERx4_R73x2_3SHIP"] = true, -- eras=Modern; 3x Su-33 Runway [Modern]
-    ["RED_MIG27K_RUNWAY_BETAB500x2_FAB250x2_R60Mx4_3SHIP"] = true, -- eras=Modern|Coldwar; 3x MiG-27K Runway [Modern/CW]
+    ["RED_SU33_RUNWAY_BETAB500x4_R27ERx4_R73x2_3SHIP"] = false, -- eras=Modern; 3x Su-33 Runway [Modern]
+    ["RED_MIG27K_RUNWAY_BETAB500x2_FAB250x2_R60Mx4_3SHIP"] = false, -- eras=Modern|Coldwar; 3x MiG-27K Runway [Modern/CW]
     -- @gui requiredValues="Mirage-F1EE"
-    ["RED_MIRAGE_F1EE_RUNWAY_DURANDALx6_S530Fx2_AIM9JULIx2_3SHIP"] = true, -- eras=Modern|Coldwar; 3x Mirage F1EE Runway [Modern/CW]
+    ["RED_MIRAGE_F1EE_RUNWAY_DURANDALx6_S530Fx2_AIM9JULIx2_3SHIP"] = false, -- eras=Modern|Coldwar; 3x Mirage F1EE Runway [Modern/CW]
     -- @gui requiredValues="MiG-21Bis"
-    ["RED_MIG21BIS_RUNWAY_BETAB500x2_R3Rx2_TANK490_3SHIP"] = false, -- eras=Vietnam; 3x MiG-21bis BetAB Runway [VN]
+    ["RED_MIG21BIS_RUNWAY_BETAB500x2_R3Rx2_TANK490_3SHIP"] = true, -- eras=Vietnam; 3x MiG-21bis BetAB Runway [VN]
 }
 
 -- @gui label="RED Enemy Strike Plane Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable" disabledWhen="PvP:true"
 RedEnemyStrikePlaneEnabled = {
-    ["evt-attack"] = true, -- eras=Modern; 3x Su-34 Enemy Strike (each: 4x Kh-29T, 2x Kh-31P, 2x R-27ER, 2x R-73, 2x L-175V ECM) [Modern]
-    ["evt-attackcw"] = true, -- eras=Modern|Coldwar; 3x Su-24M Enemy Strike (each: 2x Kh-25MPU, 2x KAB-500Kr, 2x R-60M, L-081 ELINT) [Modern/CW]
+    ["evt-attack"] = false, -- eras=Modern; 3x Su-34 Enemy Strike (each: 4x Kh-29T, 2x Kh-31P, 2x R-27ER, 2x R-73, 2x L-175V ECM) [Modern]
+    ["evt-attackcw"] = false, -- eras=Modern|Coldwar; 3x Su-24M Enemy Strike (each: 2x Kh-25MPU, 2x KAB-500Kr, 2x R-60M, L-081 ELINT) [Modern/CW]
     ["evt-attack-option 2"] = true, -- eras=Modern; 3x JF-17 Enemy Strike (each: 2x GB-6-SFW, 2x LD-10, 2x PL-5EII, 1x 800L fuel tank, AVIC WMD7) [Modern]
 }
 
 -- @gui label="RED CAS Helo Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 RedCasHeloEnabled = {
     -- @gui requiredValues="Mi-24P"
-    ["RED_MI24P_CAS_9M114x8_B8x2_1SHIP"] = true, -- eras=Modern; Mi-24P CAS [Modern]
+    ["RED_MI24P_CAS_9M114x8_B8x2_1SHIP"] = false, -- eras=Modern; Mi-24P CAS [Modern]
     -- @gui requiredValues="Mi-24P"
-    ["RED_MI24P_CAS_9M114x8_B8x2_2SHIP"] = true, -- eras=Modern; 2x Mi-24P CAS [Modern]
+    ["RED_MI24P_CAS_9M114x8_B8x2_2SHIP"] = false, -- eras=Modern; 2x Mi-24P CAS [Modern]
     -- @gui requiredValues="Mi-24P"
-    ["RED_MI24P_CAS_B13Lx2_B8x2_1SHIP"] = true, -- eras=Modern; Mi-24P B-13L/B-8 rocket CAS [Modern]
+    ["RED_MI24P_CAS_B13Lx2_B8x2_1SHIP"] = false, -- eras=Modern; Mi-24P B-13L/B-8 rocket CAS [Modern]
     -- @gui requiredValues="Mi-24P"
-    ["RED_MI24P_CAS_B13Lx2_B8x2_2SHIP"] = true, -- eras=Modern; 2x Mi-24P B-13L/B-8 rocket CAS [Modern]
-    ["RED_MI28N_CAS_9M120x8_9M120Fx8_B13x2_1SHIP"] = true, -- eras=Modern; Mi-28N CAS [Modern]
-    ["RED_MI28N_CAS_9M114x8_B8x2_1SHIP"] = true, -- eras=Modern; Mi-28N CAS [Modern]
-    ["RED_MI28N_CAS_9M114x8_B8x2_2SHIP"] = true, -- eras=Modern; 2x Mi-28N CAS [Modern]
-    ["RED_MI28N_CAS_9M120x8_9M120Fx8_B13x2_2SHIP"] = true, -- eras=Modern; 2x Mi-28N CAS [Modern]
+    ["RED_MI24P_CAS_B13Lx2_B8x2_2SHIP"] = false, -- eras=Modern; 2x Mi-24P B-13L/B-8 rocket CAS [Modern]
+    ["RED_MI28N_CAS_9M120x8_9M120Fx8_B13x2_1SHIP"] = false, -- eras=Modern; Mi-28N CAS [Modern]
+    ["RED_MI28N_CAS_9M114x8_B8x2_1SHIP"] = false, -- eras=Modern; Mi-28N CAS [Modern]
+    ["RED_MI28N_CAS_9M114x8_B8x2_2SHIP"] = false, -- eras=Modern; 2x Mi-28N CAS [Modern]
+    ["RED_MI28N_CAS_9M120x8_9M120Fx8_B13x2_2SHIP"] = false, -- eras=Modern; 2x Mi-28N CAS [Modern]
     ["RED_MI24V_CAS_B8x2_B13x2_1SHIP"] = false, -- eras=Coldwar; Mi-24V CAS [CW]
     ["RED_MI24V_CAS_B8x2_B13x2_2SHIP"] = false, -- eras=Coldwar; 2x Mi-24V CAS [CW]
     -- @gui requiredValues="Mi-8MT"
-    ["RED_MI8_CAS_FAB100x4_UPK23x2_KORD_PKT_1SHIP"] = false, -- eras=Vietnam|Coldwar; Mi-8 FAB-100/UPK-23 gunpod CAS [VN/CW]
+    ["RED_MI8_CAS_FAB100x4_UPK23x2_KORD_PKT_1SHIP"] = true, -- eras=Vietnam|Coldwar; Mi-8 FAB-100/UPK-23 gunpod CAS [VN/CW]
     -- @gui requiredValues="Mi-8MT"
-    ["RED_MI8_CAS_FAB100x4_UPK23x2_KORD_PKT_2SHIP"] = false, -- eras=Vietnam|Coldwar; 2x Mi-8 FAB-100/UPK-23 gunpod CAS [VN/CW]
+    ["RED_MI8_CAS_FAB100x4_UPK23x2_KORD_PKT_2SHIP"] = true, -- eras=Vietnam|Coldwar; 2x Mi-8 FAB-100/UPK-23 gunpod CAS [VN/CW]
     -- @gui requiredValues="Mi-8MT"
-    ["RED_MI8_CAS_GUV_YAKB_GSHPx2_KORD_PKT_1SHIP"] = false, -- eras=Vietnam|Coldwar; Mi-8 gunpod CAS [VN/CW]
+    ["RED_MI8_CAS_GUV_YAKB_GSHPx2_KORD_PKT_1SHIP"] = true, -- eras=Vietnam|Coldwar; Mi-8 gunpod CAS [VN/CW]
     -- @gui requiredValues="Mi-8MT"
-    ["RED_MI8_CAS_GUV_YAKB_GSHPx2_KORD_PKT_2SHIP"] = false, -- eras=Vietnam|Coldwar; 2x Mi-8 gunpod CAS [VN/CW]
+    ["RED_MI8_CAS_GUV_YAKB_GSHPx2_KORD_PKT_2SHIP"] = true, -- eras=Vietnam|Coldwar; 2x Mi-8 gunpod CAS [VN/CW]
 }
 
 -- @gui label="BLUE CAS Helo Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
 BlueCasHeloEnabled = {
     -- @gui requiredValues="AH-64D_BLK_II"
-    ["BLUE_AH64D_CAS_AGM114Kx4_AGM114Lx4_M261x2_FCR_1SHIP"] = true, -- eras=Modern; AH-64D CAS [Modern]
+    ["BLUE_AH64D_CAS_AGM114Kx4_AGM114Lx4_M261x2_FCR_1SHIP"] = false, -- eras=Modern; AH-64D CAS [Modern]
     -- @gui requiredValues="AH-64D_BLK_II"
-    ["BLUE_AH64D_CAS_AGM114Kx4_AGM114Lx4_M261x2_FCR_2SHIP"] = true, -- eras=Modern; 2x AH-64D CAS [Modern]
+    ["BLUE_AH64D_CAS_AGM114Kx4_AGM114Lx4_M261x2_FCR_2SHIP"] = false, -- eras=Modern; 2x AH-64D CAS [Modern]
     -- @gui requiredValues="AH-64D_BLK_II"
-    ["BLUE_AH64D_CAS_AGM114Kx8_M261x2_1SHIP"] = true, -- eras=Modern; AH-64D CAS [Modern]
+    ["BLUE_AH64D_CAS_AGM114Kx8_M261x2_1SHIP"] = false, -- eras=Modern; AH-64D CAS [Modern]
     -- @gui requiredValues="AH-64D_BLK_II"
-    ["BLUE_AH64D_CAS_AGM114Kx8_M261x2_2SHIP"] = true, -- eras=Modern; 2x AH-64D CAS [Modern]
-    ["BLUE_AH1W_CAS_AGM114Kx8_M260x2_1SHIP"] = true, -- eras=Modern; AH-1W CAS [Modern]
+    ["BLUE_AH64D_CAS_AGM114Kx8_M261x2_2SHIP"] = false, -- eras=Modern; 2x AH-64D CAS [Modern]
+    ["BLUE_AH1W_CAS_AGM114Kx8_M260x2_1SHIP"] = false, -- eras=Modern; AH-1W CAS [Modern]
     -- @gui requiredValues="SA342M"
-    ["BLUE_SA342M_CAS_HOT3x4_1SHIP"] = true, -- eras=Modern; SA342M CAS [Modern]
+    ["BLUE_SA342M_CAS_HOT3x4_1SHIP"] = false, -- eras=Modern; SA342M CAS [Modern]
     -- @gui requiredValues="SA342M"
-    ["BLUE_SA342M_CAS_HOT3x4_2SHIP"] = true, -- eras=Modern; 2x SA342M CAS [Modern]
+    ["BLUE_SA342M_CAS_HOT3x4_2SHIP"] = false, -- eras=Modern; 2x SA342M CAS [Modern]
     -- @gui requiredValues="OH58D"
-    ["BLUE_OH58D_CAS_AGM114x2_APKWS_1SHIP"] = true, -- eras=Modern; OH-58D CAS [Modern]
+    ["BLUE_OH58D_CAS_AGM114x2_APKWS_1SHIP"] = false, -- eras=Modern; OH-58D CAS [Modern]
     -- @gui requiredValues="OH58D"
-    ["BLUE_OH58D_CAS_AGM114x2_APKWS_2SHIP"] = true, -- eras=Modern; 2x OH-58D CAS [Modern]
+    ["BLUE_OH58D_CAS_AGM114x2_APKWS_2SHIP"] = false, -- eras=Modern; 2x OH-58D CAS [Modern]
     -- @gui requiredValues="UH-1H"
-    ["BLUE_UH1H_CAS_XM158x2_M134x3_M60_1SHIP"] = false, -- eras=Coldwar|Vietnam; UH-1H CAS [CW/VN]
+    ["BLUE_UH1H_CAS_XM158x2_M134x3_M60_1SHIP"] = true, -- eras=Coldwar|Vietnam; UH-1H CAS [CW/VN]
     -- @gui requiredValues="UH-1H"
-    ["BLUE_UH1H_CAS_XM158x2_M134x3_M60_2SHIP"] = false, -- eras=Coldwar|Vietnam; 2x UH-1H CAS [CW/VN]
+    ["BLUE_UH1H_CAS_XM158x2_M134x3_M60_2SHIP"] = true, -- eras=Coldwar|Vietnam; 2x UH-1H CAS [CW/VN]
 }
 
 -- @gui label="RED Supply Helo Templates" editor="checkboxTable" rowLabel="comment" confirmSetRowsByEra="Select aircraft templates based on Era?" installPolicy="replaceTable"
@@ -1192,12 +1212,7 @@ MessageOfTheDay = {
     durationSec = 15, -- How long the message stays on screen.
     intervalSec = 1800, -- How often the message repeats.
     text =
-[[Welcome to our server.
-
-Discord is here:
-https://discord.gg/your-link
-
-Please join us.]],
+[[Welcome to Linebacker III Vietnam]],
 }
 -- ============================================================================
 -- Callsigns
@@ -1302,6 +1317,12 @@ EscortTypeByPlayerType = {
     ["Su-25"]          = { false, "BLUE_FA18C_CAP_AIM120Cx6_AIM9Xx2", "RED_MIG29S_CAP_R77x3_R27ET_R73x2" },
     ["M-2000C"]        = { false, "BLUE_F16C_CAP_AIM120Bx4_AIM120C_AIM9M", "RED_MIG29S_CAP_R77x3_R27ET_R73x2" },
     ["Bronco-OV-10A"]  = { false, "BLUE_FA18C_CAP_AIM120Cx6_AIM9Xx2", "RED_MIG29S_CAP_R77x3_R27ET_R73x2" },
+    ["F111C"] = { true, "BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40", "RED_MIG21BIS_CAP_R3Rx4" },
+    ["F-111C"] = { true, "BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40", "RED_MIG21BIS_CAP_R3Rx4" },
+    ["A-4E-C"] = { true, "BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40", "RED_MIG21BIS_CAP_R3Rx4" },
+    ["F104C"] = { true, "BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40", "RED_MIG21BIS_CAP_R3Rx4" },
+    ["VSN_F104C"] = { true, "BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40", "RED_MIG21BIS_CAP_R3Rx4" },
+    ["F-4E-45MC"] = { true, "BLUE_F4E_CAP_AIM7E2x4_AIM9Jx4_TANKSx3_ALE40", "RED_MIG21BIS_CAP_R3Rx4" },
 }
 
 -- Plane escort option for takeoff from the ground.
@@ -1417,7 +1438,6 @@ RadioMenuStopSupplies = false
 -- This option is the legacy option. this won't be used if WarehouseLogistics = true
 -- @gui installPolicy="mergeRows" editor="checkboxTable"
 AllowedToCarrySupplies = {
-    ["MV-22B"]        = true,
     ["Ka-50"]         = false,
     ["Ka-50_3"]       = true,
     ["Mi-24P"]        = true,
@@ -1745,9 +1765,9 @@ AvailableShopItems = {
     ["zinf"] = true, -- Blue zone upgrade: Infantry
     ["zsam"] = true, -- eras=Modern; Blue zone upgrade: NASAMS
     -- @gui visibleWhen="PvP:true"
-    ["zirist"] = true, -- eras=Modern; Blue zone upgrade: IRIS-T SLM
+    ["zirist"] = false, -- eras=Modern; Blue zone upgrade: IRIS-T SLM
     -- @gui visibleWhen="PvP:false"
-    ["ziristpve"] = true, -- eras=Modern; Blue zone upgrade: IRIS-T SLM
+    ["ziristpve"] = false, -- eras=Modern; Blue zone upgrade: IRIS-T SLM
     ["zhawk"] = true, -- Blue zone upgrade: Hawk
     ["zavenger"] = true, -- Blue zone upgrade: Avenger
     ["zroland"] = true, -- Blue zone upgrade: Roland
@@ -2279,7 +2299,6 @@ CTLDUnitCapabilities = {
     ["AH-64D_BLK_II"] = { false, false, 0, 0, 15, 400 },
     ["MH-60R"] = { true, true, 2, 20, 16, 3500 },
     ["CH-47Fbl1"] = { true, true, 5, 32, 20, 10800 },
-    ["MV-22B"] = { true, true, 4, 22, 20, 9000 },
     ["OH58D"] = { false, false, 0, 0, 14, 400 },
 }
 
@@ -2396,6 +2415,10 @@ AllowedFlightTimeReward  = {
 	['CH-47Fbl1'] = true,
 	['Hercules'] = true,
 	['MV-22B'] = true,
+    ['F111C'] = true,
+    ['F104C'] = true,
+    ['VSN_F104C'] = true,
+    ['F-4E-45MC'] = true,
 }
 
 -- ============================================================================
@@ -2454,6 +2477,8 @@ ewrs_specialPlaneTypes = { -- Aircraft typeNames that show friendlies by default
   ["MiG-29 Fulcrum"] = true,
   ["F-5E-3_FC"] = true,
   ["C-130J-30"] = true,
+  ["F111C"] = true,
+  ["VSN_F104C"] = true,
 }
 
 -- ============================================================================
@@ -3088,6 +3113,33 @@ allowedPlanesVietnam = {
     --"OH58D",
     "SA342M",
     "F-86F_FC",
+    "F111C",
+    "VSN_F104C",
+    "VSN_F106A",
+    "VSN_F106B",
+    "a_37_dragonfly",
+    "vwv_a1_skyraider",
+    "vwv_ad4_skyraider",
+    "vwv_crusader",
+    "vwv_crusader_np",
+    "vwv_ec-121",
+    "vwv_l-1049",
+    "vwv_mig17f",
+    "vwv_mig21mf",
+    "vwv_o-1",
+    "vwv_ra-5",
+    "vwv_rf101b",
+    "sh2f",
+    "uh2a",
+    "uh2b",
+    "uh2c",
+    "vwv_ch46d",
+    "vwv_ch46d_late",
+    "F-8E-Crusader",
+    "A-7E-Corsair-II",
+    "A-37B-Dragonfly",
+    "VSN_F4B",
+    "VSN_F4C",
 }
 
 -- Shared Vietnam PvP warehouse aircraft for both coalitions when separate lists are disabled.
@@ -3140,6 +3192,33 @@ allowedPlanesSharedVietnamPvP = {
     --"SU22",
     "L-39C",
     --"Su-25",
+    "F111C",
+    "VSN_F104C",
+    "VSN_F106A",
+    "VSN_F106B",
+    "a_37_dragonfly",
+    "vwv_a1_skyraider",
+    "vwv_ad4_skyraider",
+    "vwv_crusader",
+    "vwv_crusader_np",
+    "vwv_ec-121",
+    "vwv_l-1049",
+    "vwv_mig17f",
+    "vwv_mig21mf",
+    "vwv_o-1",
+    "vwv_ra-5",
+    "vwv_rf101b",
+    "sh2f",
+    "uh2a",
+    "uh2b",
+    "uh2c",
+    "vwv_ch46d",
+    "vwv_ch46d_late",
+    "F-8E-Crusader",
+    "A-7E-Corsair-II",
+    "A-37B-Dragonfly",
+    "VSN_F4B",
+    "VSN_F4C",
 }
 
 -- BLUE Vietnam warehouse aircraft when separate PvP lists are enabled.
@@ -3182,6 +3261,33 @@ allowedPlanesBlueVietnamPvP = {
     "F-86F_FC",
     --"MiG-29S",
     --"MiG-29 Fulcrum",
+    "F111C",
+    "VSN_F104C",
+    "VSN_F106A",
+    "VSN_F106B",
+    "a_37_dragonfly",
+    "vwv_a1_skyraider",
+    "vwv_ad4_skyraider",
+    "vwv_crusader",
+    "vwv_crusader_np",
+    "vwv_ec-121",
+    "vwv_l-1049",
+    "vwv_mig17f",
+    "vwv_mig21mf",
+    "vwv_o-1",
+    "vwv_ra-5",
+    "vwv_rf101b",
+    "sh2f",
+    "uh2a",
+    "uh2b",
+    "uh2c",
+    "vwv_ch46d",
+    "vwv_ch46d_late",
+    "F-8E-Crusader",
+    "A-7E-Corsair-II",
+    "A-37B-Dragonfly",
+    "VSN_F4B",
+    "VSN_F4C",
 }
 
 -- In this list, you can either remove or add what is allowed for RED warehouses in the Vietnam era.
@@ -3210,6 +3316,8 @@ allowedPlanesRedVietnam = {
     --"OH58D",
     -- "UH-1H",
     "C-130J-30",
+    "vwv_mig17f",
+    "vwv_mig21mf",
 }
 
 -- RED Vietnam warehouse aircraft when separate PvP lists are enabled.
@@ -3252,6 +3360,8 @@ allowedPlanesRedVietnamPvP = {
     --"Su-25",
     --"F-16C_50",
     --"FA-18C_hornet",
+    "vwv_mig17f",
+    "vwv_mig21mf",
 }
 -- The list is applied if AllowMods are true and on Modern era.
 -- Make sure you have the mods installed on the server and the client.
@@ -3293,6 +3403,30 @@ restockAircraft = {
     "PUCARA",
     "Su-35S",
     "T-45",
+    "VSN_F104C",
+    "VSN_F106A",
+    "VSN_F106B",
+    "a_37_dragonfly",
+    "vwv_a1_skyraider",
+    "vwv_ad4_skyraider",
+    "vwv_crusader",
+    "vwv_crusader_np",
+    "vwv_ec-121",
+    "vwv_l-1049",
+    "vwv_mig17f",
+    "vwv_mig21mf",
+    "vwv_o-1",
+    "vwv_ra-5",
+    "vwv_rf101b",
+    "sh2f",
+    "uh2a",
+    "uh2b",
+    "uh2c",
+    "vwv_ch46d",
+    "vwv_ch46d_late",
+    "F-8E-Crusader",
+    "A-7E-Corsair-II",
+    "A-37B-Dragonfly",
 }
 
 -- Optional national warehouse aircraft lists. Legacy era rules remain when disabled.

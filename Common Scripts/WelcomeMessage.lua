@@ -184,6 +184,9 @@ end
 
 -- Build once at script load (this file is executed after Foothold `zones` is created).
 InitAllZones()
+if trigger.misc.getZone("German Bight") then
+    RegisterWelcomeZone("German Bight")
+end
 InitAtisZones()
 
 if EscortTakeoffFromGround == nil then
@@ -767,10 +770,12 @@ local WelcomeCarrierInfo = {
     ["CVN-74"] = { displayName = "John C. Stennis", tacan = "74X" },
     ["CVN-75"] = { displayName = "Harry S. Truman", tacan = "75X" },
     ["Tarawa"] = { displayName = "Tarawa", tacan = "1X" },
+    ["USS Enterprise"] = { displayName = "USS Enterprise", tacan = "65X", frequency = "275.00 AM", morse = "ENT: . -. -" },
+    ["USS Bon Homme Richard"] = { displayName = "USS Bon Homme Richard", tacan = "31X", frequency = "276.00 AM", morse = "BHR: -... .... .-." },
     ["ESSEX"] = { displayName = "ESSEX Carrier Class", frequency = "124.00 AM", morse = "ESS: . ... ..." },
 }
 
-local WelcomeCarrierNames = {"CVN-73","CVN-72","CVN-59","CVN-74","CVN-75","Tarawa"}
+local WelcomeCarrierNames = {"CVN-73","CVN-72","CVN-59","CVN-74","CVN-75","Tarawa","USS Enterprise","USS Bon Homme Richard"}
 if isNormandyTheatre() then
     WelcomeCarrierNames[#WelcomeCarrierNames + 1] = "ESSEX"
 end
@@ -921,6 +926,8 @@ function refreshBeacons(targetName, knownUnit, resetLink4)
     activateCarrierBeacons("CVN-74", 74, "X", "JCS", 14, 374)
     activateCarrierBeacons("CVN-75", 75, "X", "HST", 15)
     activateCarrierBeacons("Tarawa", 1, "X", "TRW")
+    activateCarrierBeacons("USS Enterprise", 65, "X", "ENT")
+    activateCarrierBeacons("USS Bon Homme Richard", 31, "X", "BHR")
 end
 
 SCHEDULER:New(nil, refreshBeacons, {}, 5, 3600)
@@ -1183,7 +1190,11 @@ local function getNearestCarrierName(coord)
             end
         end
     end
-    if minDist<200 then return nearest,nearestCoordinate,minDist end
+    local carrierLimit = 200
+    if nearest == "USS Enterprise" or nearest == "USS Bon Homme Richard" then
+        carrierLimit = 400
+    end
+    if minDist<carrierLimit then return nearest,nearestCoordinate,minDist end
 end
 
 

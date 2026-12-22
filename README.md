@@ -2,6 +2,16 @@
 
 Welcome to Lekas Foothold.
 
+## Linebacker III
+
+This branch adds a Linebacker III mission for the Cold War Germany map:
+
+- `Missions/Foothold_GCW_V6.7.7_0_Coldwar-Modern_Vietnam_Linebacker.miz`
+
+The Linebacker III changes were made via AI by TeTeT.
+
+## Original README ctd
+
 Foothold was originally created by dzsekeb. All credit for the original mission goes to him.
 
 Today, Foothold is almost an entirely different mission that retains the old name. Nearly everything has changed.

@@ -7173,7 +7173,7 @@ do
 	function GetNearestCarrierName(coord)
 		if not coord then return nil end
 		local nearest=nil local number=math.huge
-		for _,name in ipairs({"CVN-73","CVN-72","CVN-59","CVN-74","CVN-75", "Tarawa"}) do
+		for _,name in ipairs({"CVN-73","CVN-72","CVN-59","CVN-74","CVN-75", "Tarawa","USS Enterprise","USS Bon Homme Richard"}) do
 			if IsGroupActive(name) then
 				local unit=UNIT:FindByName(name)
 				if unit then
@@ -7182,7 +7182,11 @@ do
 				end
 			end
 		end
-		if number<200 then return nearest end
+		local carrierLimit = 200
+		if nearest == "USS Enterprise" or nearest == "USS Bon Homme Richard" then
+			carrierLimit = 400
+		end
+		if number<carrierLimit then return nearest end
 	end
 
 	function Utils.allGroupIsLanded(group, ignorespeed, knownUnits)
@@ -8785,7 +8789,7 @@ do
 	GlobalSettings.blockedDespawnTime = 12*60 		-- used to despawn aircraft that are stuck taxiing for some reason
 	GlobalSettings.landedDespawnTime = 1*60
 	GlobalSettings.initialDelayVariance = 20 		-- minutes
-	GlobalSettings.carrierZoneNames = { "Östersjön" }
+	GlobalSettings.carrierZoneNames = { "Östersjön", "German Bight" }
 	
 	ShowEnemyTerritoryOverlay = true
 	EnemyTerritoryOverlayColor = {1, 0, 0}
@@ -21518,6 +21522,9 @@ function BattleCommander:addShopItem(coalition,id,ammount,prio,reqRank,category)
 		end
 	end
 
+	local vietnamWarehouseIsShip
+	local filterVietnamWarehousePlanes
+
 	function BattleCommander:CopyWarehouse(FName, fromSave, expectedRecord, knownNative, readyConsumer)
 		if not FName or (fromSave and WarehousePersistence._startupFarpRestoreCancelled) then return end
 		local startup = WarehousePersistence._startupFarpRestore
@@ -21646,6 +21653,7 @@ function BattleCommander:addShopItem(coalition,id,ammount,prio,reqRank,category)
 			local aircraft = dstStore:GetInventory()
 			for planeName, _ in pairs(aircraft or {}) do safeSet(planeName, 0) end
 		end
+		unlimitedPlanes = filterVietnamWarehousePlanes(FName, unlimitedPlanes)
 		for _, planeName in ipairs(unlimitedPlanes or {}) do
 			safeSet(planeName, 1073741823)
 		end
@@ -21654,7 +21662,7 @@ function BattleCommander:addShopItem(coalition,id,ammount,prio,reqRank,category)
 			if FootholdSavePath then opts.path = FootholdSavePath end
 			WarehousePersistence.Load({}, opts)
 		end
-		if not FName:find("^CTLD FARP ") then BattleCommander.stockAIOnlyAircraft(dstStore) end
+		BattleCommander.stockAIOnlyAircraft(dstStore)
 		if readyConsumer then readyConsumer(FName, fromSave, expectedRecord, dstStore) end
 		if startupStore then WarehousePersistence.CompleteFarpStartupRestore(startup, FName, true) end
 		if pvpOwned then return dstStore end
@@ -50290,17 +50298,9 @@ function ZoneCommander:suspend(idle)
 		end
 		self._persistedHibernated = nil
 		self._persistedHibernatedSlots = nil
-		local snap = self.remainingUnitsSnapshot or {}
-		for i2,v2 in pairs(self.built) do
-			if v2:find("_dismounted_", 1, true) then
-				-- AIEN squads defend the active zone but have no template to restore.
-				local gr = Group.getByName(v2)
-				self.built[i2] = nil
-				self._hibernated[v2] = nil
-				snap[i2] = nil
-				if self.remainingUnitNamesSnapshot then self.remainingUnitNamesSnapshot[i2] = nil end
-				if gr and gr:isExist() and gr:getSize() > 0 then gr:destroy() end
-			elseif not self.remainingUnitsSnapshot then
+		if not self.remainingUnitsSnapshot then
+			local snap = {}
+			for i2,v2 in pairs(self.built) do
 				snap[i2] = {}
 				local gr = Group.getByName(v2)
 				if gr then
@@ -50312,8 +50312,6 @@ function ZoneCommander:suspend(idle)
 					end
 				end
 			end
-		end
-		if not self.remainingUnitsSnapshot then
 			if self._returningTransferRoster then self:_limitReturningTransferRoster(snap, true) end
 			self.remainingUnitsSnapshot = snap
 		end
@@ -59469,6 +59467,7 @@ SCHEDULER:New(nil,function() for i,v in pairs(bc.zones or {}) do v:validateTarge
 		else
 			planeList = (self.side == 2) and (allowedPlanes or {}) or (allowedPlanesRed or allowedPlanes or {})
 		end
+		planeList = filterVietnamWarehousePlanes(self.airbaseName, planeList)
 		if not storage.GetInventory then return end
 		local ac = storage:GetInventory()
 		for name, _ in pairs(ac or {}) do
@@ -102495,7 +102494,6 @@ do
 		LogisticCommander.allowedTypes['Hercules'] = true
 		LogisticCommander.allowedTypes['OH58D'] = true
 		LogisticCommander.allowedTypes['CH-47Fbl1'] = true
-		LogisticCommander.allowedTypes['MV-22B'] = true
 		LogisticCommander.allowedTypes['Bronco-OV-10A'] = true
 		LogisticCommander.allowedTypes['OH-6A'] = true
 		LogisticCommander.allowedTypes['C-130J-30'] = true
@@ -102506,7 +102504,6 @@ do
 	end
 
 LogisticCommander.AllowedToCarrySupplies = AllowedToCarrySupplies or {
-    ['MV-22B'] = true,
     ['Ka-50'] = false,
     ['Ka-50_3'] = false,
     ['Mi-24P'] = true,
@@ -119388,7 +119385,6 @@ WEAPONSLIST.Items = {
 		{4,15,47,3204},
 		{4,15,47,3205},
         -- Hercules baseline equipment and cargo
-		"weapons.containers.MV22_ALE47",
 		"weapons.containers.HB_F-4E_AIM-7E_Inert",
 		"weapons.containers.F-104_ZELL_ROCKET",
 		"weapons.containers.AN_AAQ16D",
@@ -119664,6 +119660,11 @@ WEAPONSLIST.Items = {
         'weapons.containers.{CH47_STBD_M240H}',
         'weapons.containers.{CH47_STBD_M60D}',
         'weapons.containers.{CH47_STBD_MG42_59}',
+        'weapons.containers.{NAM_M24A1_20mm}', -- Marlboros was here 🚬
+        'weapons.containers.{NAM_M5_40mm}', -- Marlboros was here 🚬
+        'weapons.containers.{NAM_M2HB_AFT}', -- Marlboros was here 🚬
+        'weapons.containers.{NAM_M2HB_Left}', -- Marlboros was here 🚬
+        'weapons.containers.{NAM_M2HB_Right}', -- Marlboros was here 🚬
         'weapons.containers.{E92CBFE5-C153-11d8-9897-000476191836}',
         'weapons.containers.{ECM_POD_L_175V}',
         'weapons.containers.{EclairM_06}',
@@ -119850,6 +119851,11 @@ WEAPONSLIST.Items = {
         'weapons.gunmounts.{CH47_STBD_M134D}',
         'weapons.gunmounts.{CH47_STBD_M240H}',
         'weapons.gunmounts.{CH47_STBD_M60D}',
+        'weapons.gunmounts.{NAM_M24A1_20mm}', -- Marlboros was here 🚬
+        'weapons.gunmounts.{NAM_M5_40mm}', -- Marlboros was here 🚬
+        'weapons.gunmounts.{NAM_M2HB_AFT}', -- Marlboros was here 🚬
+        'weapons.gunmounts.{NAM_M2HB_Left}', -- Marlboros was here 🚬
+        'weapons.gunmounts.{NAM_M2HB_Right}', -- Marlboros was here 🚬
         'weapons.gunmounts.{FN_HMP400_100}',
         'weapons.gunmounts.{FN_HMP400_200}',
         'weapons.gunmounts.{FN_HMP400}',
@@ -121458,6 +121464,45 @@ local function getZoneSideByAirbaseName(airbaseName)
 	return nil
 end
 
+vietnamWarehouseIsShip = function(airbaseName)
+	if airbaseName == "USS Enterprise" or airbaseName == "USS Bon Homme Richard" then
+		return true
+	end
+	if Airbase and Airbase.getByName and airbaseName then
+		local ab = Airbase.getByName(airbaseName)
+		if ab and ab.getDesc then
+			local desc = ab:getDesc()
+			if desc and Airbase.Category and desc.category == Airbase.Category.SHIP then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+filterVietnamWarehousePlanes = function(airbaseName, planeList)
+	if Era ~= "Vietnam" or type(planeList) ~= "table" then
+		return planeList
+	end
+	local ship = vietnamWarehouseIsShip(airbaseName)
+	local filtered = {}
+	for i = 1, #planeList do
+		local name = planeList[i]
+		if name == "VSN_F4B" then
+			if airbaseName == "USS Enterprise" then
+				filtered[#filtered + 1] = name
+			end
+		elseif name == "VSN_F4C" then
+			if not ship then
+				filtered[#filtered + 1] = name
+			end
+		else
+			filtered[#filtered + 1] = name
+		end
+	end
+	return filtered
+end
+
 local function getColdwarAllowedPlaneListByAirbase(airbaseName, knownZone, knownSide)
 	local zoneSide = knownSide or (knownZone and knownZone.side or getZoneSideByAirbaseName(airbaseName))
 	zoneSide = zoneSide or (bc.aircraftListSideByAirbase and bc.aircraftListSideByAirbase[airbaseName])
@@ -121473,12 +121518,12 @@ local function getColdwarAllowedPlaneListByAirbase(airbaseName, knownZone, known
 	end
 	if Era == "Vietnam" then
 		if zoneSide == 2 then
-			return allowedPlanesVietnam or allowedPlanes or {}
+			return filterVietnamWarehousePlanes(airbaseName, allowedPlanesVietnam or allowedPlanes or {})
 		end
 		if zoneSide == 1 or zoneSide == 0 then
-			return allowedPlanesRedVietnam or allowedPlanesVietnam or allowedPlanesRed or allowedPlanes or {}
+			return filterVietnamWarehousePlanes(airbaseName, allowedPlanesRedVietnam or allowedPlanesVietnam or allowedPlanesRed or allowedPlanes or {})
 		end
-		return allowedPlanesVietnam or allowedPlanes or {}
+		return filterVietnamWarehousePlanes(airbaseName, allowedPlanesVietnam or allowedPlanes or {})
 	end
 	if zoneSide == 2 then
 		return allowedPlanes or {}
@@ -121489,7 +121534,7 @@ local function getColdwarAllowedPlaneListByAirbase(airbaseName, knownZone, known
 	return allowedPlanes or {}
 end
 
-local function syncColdwarPlanesInStorage(storage, planeList, allowAircraft, airbaseName)
+local function syncColdwarPlanesInStorage(storage, planeList, allowAircraft)
 	if not storage or not storage.GetInventory then return end
 	local ac = storage:GetInventory()
 	for name, _ in pairs(ac or {}) do
@@ -121499,7 +121544,7 @@ local function syncColdwarPlanesInStorage(storage, planeList, allowAircraft, air
 		local name = planeList[i]
 		if not allowAircraft or allowAircraft(name) then storage:SetItem(name, 1073741823) end
 	end
-	if not airbaseName or not airbaseName:find("^CTLD FARP ") then BattleCommander.stockAIOnlyAircraft(storage, allowAircraft) end
+	BattleCommander.stockAIOnlyAircraft(storage, allowAircraft)
 end
 
 local function usesAircraftAllowlist()
@@ -121560,15 +121605,14 @@ function checkWeaponsList(airbase, knownZone, knownSide, knownStorage)
 		if airbase then
 			local storage = getStorageByName(airbase)
 			if storage then
-				syncColdwarPlanesInStorage(storage, getColdwarAllowedPlaneListByAirbase(airbase, knownZone, knownSide), nil, airbase)
+				syncColdwarPlanesInStorage(storage, getColdwarAllowedPlaneListByAirbase(airbase, knownZone, knownSide))
 			end
 			return
 		end
 
 		for _, airbaseObj in ipairs(AIRBASE.GetAllAirbases()) do
 			if not (airbaseObj.isAirdrome and WarehousePersistence.IsNeutralCaptureAirbase(airbaseObj:GetID())) then
-				local airbaseName = airbaseObj:GetName()
-				syncColdwarPlanesInStorage(airbaseObj:GetStorage(), getColdwarAllowedPlaneListByAirbase(airbaseName, nil, knownSide), nil, airbaseName)
+				syncColdwarPlanesInStorage(airbaseObj:GetStorage(), getColdwarAllowedPlaneListByAirbase(airbaseObj:GetName(), nil, knownSide))
 			end
 		end
 
@@ -121582,10 +121626,9 @@ function checkWeaponsList(airbase, knownZone, knownSide, knownStorage)
 			for _, airbaseObj in ipairs(AIRBASE.GetAllAirbases()) do
 				if not (airbaseObj.isAirdrome and WarehousePersistence.IsNeutralCaptureAirbase(airbaseObj:GetID())) then
 					local storage = airbaseObj:GetStorage()
-					local airbaseName = airbaseObj:GetName()
-					if stockAIOnly and not airbaseName:find("^CTLD FARP ") then BattleCommander.stockAIOnlyAircraft(storage) end
+					if stockAIOnly then BattleCommander.stockAIOnlyAircraft(storage) end
 					if policy and storage then
-						WarehouseWeaponLocationPolicy.RestoreBalance(policy, storage, airbaseName)
+						WarehouseWeaponLocationPolicy.RestoreBalance(policy, storage, airbaseObj:GetName())
 					end
 				end
 			end
@@ -121619,8 +121662,8 @@ function checkWeaponsList(airbase, knownZone, knownSide, knownStorage)
 				storage:SetItem(forbiddenWeapon, 0)
 			end
 			if pvpModernAircraftLists then
-				syncColdwarPlanesInStorage(storage, getColdwarAllowedPlaneListByAirbase(airbase, targetZone, knownSide), nil, airbase)
-			elseif not airbase:find("^CTLD FARP ") then
+				syncColdwarPlanesInStorage(storage, getColdwarAllowedPlaneListByAirbase(airbase, targetZone, knownSide))
+			else
 				BattleCommander.stockAIOnlyAircraft(storage)
 			end
 		end
@@ -121666,7 +121709,7 @@ function checkWeaponsList(airbase, knownZone, knownSide, knownStorage)
 		end
 
 		local planeList = getColdwarAllowedPlaneListByAirbase(airbaseName, zoneObj, knownSide)
-		syncColdwarPlanesInStorage(storage, planeList, nil, airbaseName)
+		syncColdwarPlanesInStorage(storage, planeList)
     end
 
     local function processColdwarAirbase(airbaseName, zoneObj, clearPolicy, currentStorage)
@@ -121700,7 +121743,7 @@ function checkWeaponsList(airbase, knownZone, knownSide, knownStorage)
             end
         end
 
-        for _, n in ipairs({"FOB ALPHA", "CVN-72","CVN-73","Tarawa","CVN-59","CVN-74","CVN-75","HMS Invincible","Tarawa North", "Tarawa South"}) do
+        for _, n in ipairs({"FOB ALPHA", "CVN-72","CVN-73","Tarawa","CVN-59","CVN-74","CVN-75","HMS Invincible","Tarawa North", "Tarawa South","USS Enterprise","USS Bon Homme Richard"}) do
             if not seen[n] and IsGroupActive(n) then
                 seen[n] = true
                 airbaseList[#airbaseList + 1] = n
@@ -121782,7 +121825,7 @@ function checkWeaponsList(airbase, knownZone, knownSide, knownStorage)
 			end
 			end
 			if pvpModernAircraftLists then
-				syncColdwarPlanesInStorage(storage, getColdwarAllowedPlaneListByAirbase(airbaseName, aircraftZone, knownSide), nil, airbaseName)
+				syncColdwarPlanesInStorage(storage, getColdwarAllowedPlaneListByAirbase(airbaseName, aircraftZone, knownSide))
 			end
         end
     end

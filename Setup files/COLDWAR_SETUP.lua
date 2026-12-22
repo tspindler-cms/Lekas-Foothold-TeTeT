@@ -1600,6 +1600,7 @@ AllCapPlaneTemplates = {
 	'RED_JF17_CAP_SD10x4_PL5Ex2',
 	'RED_MIG15BIS_CAP_GUNS_TANKS',
 	'RED_MIG19P_CAP_K13A',
+	'RED_MIG17F_CAP_GUNS_TANKS',
 	'RED_MIRAGE_F1CE_CAP_S530Fx2_MAGIC2x2',
 	'RED_MIRAGE_F1CE_CAP_R530F_EMx2_MAGIC2x2',
 	'RED_MIRAGE_F1EE_CAP_S530Fx2_MAGIC2x2_ECM',
@@ -1622,6 +1623,7 @@ AllCapPlaneTemplates = {
 	'RED_L39C_CAP_R3S2X',
 	'BLUE_F86F_CAP_GAR8x2',
 	'BLUE_F100D_CAP_AIM9Ex2',
+	'BLUE_F8E_CAP_AIM9Bx4',
 	'BLUE_F5E3_CAP_AIM9Bx2',
 	'BLUE_FA18C_CAP_AIM120Cx6_AIM9Xx2',
 	'BLUE_F15C_CAP_AIM120Bx3_AIM120Cx5',
@@ -1665,6 +1667,10 @@ AllCasPlaneTemplates = {
 	'RED_MIG19P_CAS_K13Ax2_ORO57Kx2_PTB760x2_2SHIP',
 	'RED_MIG19P_CAS_K13Ax2_FAB250x2_ORO57Kx2_1SHIP',
 	'RED_MIG19P_CAS_K13Ax2_FAB250x2_ORO57Kx2_2SHIP',
+	'RED_MIG17F_CAS_UB16_1SHIP',
+	'RED_MIG17F_CAS_UB16_2SHIP',
+	'RED_MIG17F_CAS_FAB250_1SHIP',
+	'RED_MIG17F_CAS_FAB250_2SHIP',
 	'RED_L39C_CAS_S5M2XHE_1SHIP',
 	'RED_L39C_CAS_S5M2XHE_2SHIP',
 	'RED_L39C_CAS_FAB100Mx2_1SHIP',
@@ -1680,6 +1686,8 @@ AllCasPlaneTemplates = {
 	'BLUE_F100D_CAS_M117x6_TANKSx2_2SHIP',
 	'BLUE_F5E3_CAS_MK82LDx4_AIM9Bx2_TANK275_2SHIP',
 	'BLUE_F5E3_CAS_MK82SEx4_AIM9Bx2_TANK275_2SHIP',
+	'BLUE_A7E_CAS_MK82x6_AIM9D',
+	'BLUE_A37B_CAS_MK82x6',
 	'BLUE_F86F_CAS_AIM9Bx2_HVARx8_TANKSx2_2SHIP',
 	'BLUE_F86F_CAS_AIM9Bx2_M117x2_2SHIP',
 }
@@ -3073,7 +3081,21 @@ function SpawnFriendlyAssets()
     if Era == 'Vietnam' then
         destroyGroupIfActive('CVN-72')
         destroyGroupIfActive('Tarawa')
-    elseif zones.ostersjon.side == 2 then
+        if not IsGroupActive('USS Enterprise') then
+            activateGroupIfNotActive('USS Enterprise')
+            activateGroupIfNotActive('USS Bon Homme Richard')
+            activateGroupIfNotActive('TeTeT CSG')
+            timer.scheduleFunction(function()
+                checkWeaponsList('USS Enterprise')
+                checkWeaponsList('USS Bon Homme Richard')
+                refreshBeacons()
+            end, {}, timer.getTime() + 5)
+        end
+    else
+        destroyGroupIfActive('USS Enterprise')
+        destroyGroupIfActive('USS Bon Homme Richard')
+        destroyGroupIfActive('TeTeT CSG')
+        if zones.ostersjon.side == 2 then
         if not IsGroupActive('CVN-72') then
             activateGroupIfNotActive('CVN-72')
             activateGroupIfNotActive('Tarawa')
@@ -3083,6 +3105,7 @@ function SpawnFriendlyAssets()
             checkWeaponsList('Shell')
 			refreshBeacons()
         end, {}, timer.getTime() + 5)
+        end
         end
     end
 
