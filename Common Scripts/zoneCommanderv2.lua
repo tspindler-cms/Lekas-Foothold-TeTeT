@@ -120071,6 +120071,8 @@ WEAPONSLIST.Items = {
         'weapons.shells.M2_12_7_T',
         'weapons.shells.M2_12_7_TG',
         'weapons.shells.M2_50_aero_AP',
+		'weapons.shells.NAM_GOGO40_Round',
+		'weapons.shells.NAM_GOGO20_Tracer',
         'weapons.shells.M322_120_AP',
         'weapons.shells.M339_120mm_HEAT_MP_T',
         'weapons.shells.M383',
@@ -120900,6 +120902,15 @@ local WEAPONSLIST_MODS_ITEMS = {
 		{4,15,44,3201},
 		{4,15,46,3205},
 		{4,15,46,3222},
+
+		'weapons.gunmounts.NAM_M2HB_Left_01',
+		'weapons.gunmounts.NAM_M2HB_Left_02',
+		'weapons.gunmounts.NAM_M2HB_Right_01',
+		'weapons.gunmounts.NAM_M2HB_Right_02',
+		'weapons.gunmounts.NAM_M2HB_AFT',
+		'weapons.gunmounts.NAM_GOGO40_Mount',
+		'weapons.gunmounts.NAM_GOGO20_Mix_L',
+		'weapons.gunmounts.NAM_GOGO20_Mix_R',
 	}
 WEAPONSLIST._modItemSet = {}
 for _, itemName in ipairs(WEAPONSLIST_MODS_ITEMS) do
