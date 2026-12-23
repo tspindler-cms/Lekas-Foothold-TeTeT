@@ -6,7 +6,7 @@ Welcome to Lekas Foothold.
 
 This branch adds a Linebacker III mission for the Cold War Germany map:
 
-- `Missions/Foothold_GCW_V6.7.7_0_Coldwar-Modern_Vietnam_Linebacker.miz`
+- `Missions/Foothold_GCW_V6.7.8_0_Coldwar-Modern_Vietnam_Linebacker.miz`
 
 The Linebacker III changes were made via AI by TeTeT.
 

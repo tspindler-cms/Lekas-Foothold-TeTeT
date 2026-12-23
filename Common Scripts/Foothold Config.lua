@@ -1,5 +1,5 @@
--- Foothold release: v6.7.7
--- Foothold mission version: v6.7.7
+-- Foothold release: v6.7.8
+-- Foothold mission version: v6.7.8
 -- Foothold map: Germany Cold War
 -- Linebacker III Vietnam
 
